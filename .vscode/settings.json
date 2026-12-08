@@ -1,0 +1,22 @@
+{
+  "python.analysis.typeCheckingMode": "strict",
+  "python.analysis.autoImportCompletions": true,
+  "python.analysis.diagnosticSeverityOverrides": {
+    "reportMissingTypeStubs": "none"
+  },
+  "editor.inlineSuggest.enabled": false,
+  "editor.inlineSuggest.showToolbar": "never",
+  "github.copilot.enable": {
+    "*": false,
+    "plaintext": false,
+    "markdown": false,
+    "python": false
+  },
+  "github.copilot.editor.enableAutoCompletions": false,
+  "chat.agent.enabled": false,
+  "vsintellicode.modify.editor.suggestSelection": "disabled",
+  "workbench.secondarySideBar.defaultVisibility": "hidden",
+  "terminal.integrated.defaultProfile.windows": "Git Bash",
+  "terminal.integrated.cwd": "${workspaceFolder}",
+  "files.exclude": {}
+}

@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environnements virtuels
+.venv/
+venv/
+env/
+
+# Paquets et distribution
+build/
+dist/
+*.egg-info/
+
+# pytest et couverture
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Vérification des types
+.mypy_cache/
+
+# Fichiers créés en jouant (évite les conflits en équipe)
+donnees/sauvegarde.txt
+donnees/honneur.txt
+
+# Réglages personnels de Claude Code
+.claude/settings.local.json
+
+# Système d'exploitation
+.DS_Store
+Thumbs.db
