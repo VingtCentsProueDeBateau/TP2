@@ -1,5 +1,7 @@
 import couleurs as co
 
+
+
 def validerNom(nom: str) -> bool:
     """
     Retourne la validité du nom entré
@@ -81,32 +83,13 @@ def creerHeros(nom: str) -> dict[str, str | int]:
     return heros
 
 
-def majStats(nom: str, pv: int, pvMax: int, atk: int, defs: int, argent: int) -> dict[str, str | int]:
-    """
-    Prend les nouvelles statistiques du héros et met à jour le dictionnaire sans devoir charger la création du héros à chaque fois
-    
-    Args: statistiques héros (nom: str, pv: int, pvMax: int, atk: int, defs: int, argent: int)
-    Returns: heros (dict)
-    """
-    
-    heros: dict[str, str | int]
-    heros = {"nom": "", "pv": 0, "pvMax": 0, "atk": 0, "defs": 0, "argent": 0}
-    heros["nom"] = nom
-    heros["pv"] = pv
-    heros["pvMax"] = pvMax
-    heros["atk"] = atk
-    heros["defs"] = defs
-    heros["argent"] = argent # plus efficace que de créer un dict "stats"
-    
-    return heros
-
-
-def afficherHeros(stats: dict[str, str | int]) -> str:
+def afficherHeros(heros: dict[str, str | int]) -> str:
     """
     Affiche les statistiques du héros 
     
     Args:
     Returns:
     """
-    stats = majStats()
+    
+    
     print(f"Statistiques du héros\nNom:")
