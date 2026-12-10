@@ -78,7 +78,7 @@ def creerHeros(nom: str) -> dict[str, str | int]:
     """
     
     heros: dict[str, str | int]
-    heros = {"nom": nom, "pv": 20, "pvMax": 20, "atk": 5, "defs": 0, "argent": 0}
+    heros = {"nom": nom, "pv": 20, "pvMax": 20, "atk": 5, "defs": 0, "argent": 0, "xp": 0, "niv": 0}
     
     return heros
 
@@ -90,6 +90,7 @@ def afficherHeros(heros: dict[str, str | int]) -> str:
     Args:
     Returns:
     """
+    stats: str
     
-    
-    print(f"Statistiques du héros\nNom:")
+    stats = f"--- Statistiques du Héros ---\nNom: {heros["nom"]}\nSanté: {heros["pv"]}/{heros["pvMax"]}\nAttaque: {heros["atk"]}\nDéfense: {heros["defs"]}\nArgent: {heros["argent"]}\nExpérience:"
+    return stats
