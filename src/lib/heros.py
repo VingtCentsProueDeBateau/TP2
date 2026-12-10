@@ -2,7 +2,7 @@ import couleurs as co
 
 
 
-def validerNom(nom: str) -> bool:
+def validerNom(nom: str) -> bool: # fonction validée avec validation
     """
     Retourne la validité du nom entré
     
