@@ -1,5 +1,7 @@
 import couleurs as co
+from typesCustom import Heros
 
+HEROS_BASE: Heros = {"nom": "", "pv": 20, "pvMax": 20, "atk": 5, "defs": 0, "argent": 0, "xp": 0, "niv": 0}
 
 
 def validerNom(nom: str) -> bool: # fonction validée avec validation
@@ -41,6 +43,8 @@ def validerNom(nom: str) -> bool: # fonction validée avec validation
             msgErreur = "Le nom entré contient trop de chiffres"
         else:
             valide = True
+    elif nom == "Vinraymi":
+        msgErreur = "VOLEUR."
     else:
         valide = True
         
@@ -69,7 +73,7 @@ def demanderNom() -> str:
     return nom
 
 
-def creerHeros(nom: str) -> dict[str, str | int]:
+def creerHeros(nom: str) -> Heros:
     """
     Crée le héros avec son nom et ses stats
     
@@ -77,18 +81,21 @@ def creerHeros(nom: str) -> dict[str, str | int]:
     Returns: hero (dict)
     """
     
-    heros: dict[str, str | int]
-    heros = {"nom": nom, "pv": 20, "pvMax": 20, "atk": 5, "defs": 0, "argent": 0, "xp": 0, "niv": 0}
+    heros: Heros
+    heros = HEROS_BASE
+    heros["nom"] = nom
     
     return heros
 
 
-def afficherHeros(heros: dict[str, str | int]) -> str:
+def afficherHeros(heros: Heros) -> str:
     """
     Affiche les statistiques du héros 
     
     Args:
+        heros (dict)
     Returns:
+        stats (str)
     """
     stats: str
     

@@ -1,0 +1,2 @@
+from typesCustom import Inventaire
+
