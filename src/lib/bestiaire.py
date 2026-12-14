@@ -1,4 +1,5 @@
 import random as rd
+import optionsTexte as txt
 
 BESTIAIRE: list[dict[str, str | int | bool]] = [
     {"nom": "Slime", "pv": 10, "pvMax": 10, "atk": 1, "defs": 0, "argent": 5, "xp": 5, "boss": False},
@@ -14,19 +15,16 @@ BESTIAIRE: list[dict[str, str | int | bool]] = [
 
 def monstreParNom(nom: str) -> dict[str, str | int | bool] | None:
     for i in BESTIAIRE:
-        if i.get("nom") == nom:
-            return i
-    return None
+        return i if i.get("nom") == nom else None
 
 
 def monstreParIndice(indice: int) -> dict[str, str | int | bool] | None:
     indice2: int = 0
     for i in BESTIAIRE:
-        if indice == indice2:
+        if indice2 == indice:
             return i
         else:
             indice2 += 1
-    return None
 
 
 def monstreAleatoire() -> dict[str, str | int | bool]:
@@ -34,4 +32,26 @@ def monstreAleatoire() -> dict[str, str | int | bool]:
     return BESTIAIRE[monstre]
 
 
-print(monstreAleatoire())
+def monstreFavorise(monstre: str) -> dict[str, str | int | bool] | None:
+    pileOuFace: int = rd.randint(0, 1)
+    if pileOuFace:
+        return monstreParNom(monstre)
+    else:
+        return monstreAleatoire()
+
+
+def afficherBestiaire() -> None:
+    nom: str | int | bool = ""
+    pv: str | int | bool = 0
+    atk: str | int | bool = 0
+    defs: str | int | bool = 0
+    argent: str | int | bool = 0
+    xp: str | int | bool = 0
+    for j in BESTIAIRE:
+        nom = j["nom"]
+        pv = j["pv"]
+        atk = j["atk"]
+        defs = j["defs"]
+        argent = j["argent"]
+        xp = j["xp"]
+        print(f"{txt.GRAS}{txt.SOUSL}{nom}{txt.RESET}: {pv} Santé | {atk} Attaque | {defs} Défense | {argent} Argent | {xp} Expérience")
