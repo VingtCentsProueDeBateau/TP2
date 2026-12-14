@@ -1,3 +1,6 @@
 from typesCustom import *
-import enemis as enm
+import bestiaire as bst
 
+def copierMonstre() -> None:
+    
+    return None

@@ -1,15 +1,17 @@
-import couleurs as co
+import optionsTexte as txt
 from typesCustom import Heros
 
 HEROS_BASE: Heros = {"nom": "", "pv": 20, "pvMax": 20, "atk": 5, "defs": 0, "argent": 0, "xp": 0, "niv": 0}
 
 
 def validerNom(nom: str) -> bool: # fonction validée avec validation
-    """
-    Retourne la validité du nom entré
+    """Valide le nom du héros avec validation, à utiliser avec demanderNom()
     
-    Args: nom (str)
-    Returns: valide (bool)
+    Args:
+        nom: le nom entré du héros
+    
+    Returns:
+        valide: booléen qui valide avec validité la validité valide du nom du héros
     """
     
     valide: bool = False
@@ -49,17 +51,19 @@ def validerNom(nom: str) -> bool: # fonction validée avec validation
         valide = True
         
     if not valide:
-        print(f"{co.ROUGE}{msgErreur}{co.RESET}")
+        print(f"{txt.ROUGE}{msgErreur}{txt.RESET}")
     
     return valide
 
 
 def demanderNom() -> str:
-    """
-    Demande un nom, valide le nom et le retourne
+    """Demande le nom du héros au joueur, à utiliser avec validerNom()
     
     Args:
-    Returns: nom (str)
+        None
+    
+    Returns:
+        nom: nom entré du héros
     """
     
     nom: str = ""
@@ -74,11 +78,13 @@ def demanderNom() -> str:
 
 
 def creerHeros(nom: str) -> Heros:
-    """
-    Crée le héros avec son nom et ses stats
+    """Crée le dictionnaire du héros avec les statistiques de base et le nom entré
     
-    Args: nom (str)
-    Returns: hero (dict)
+    Args:
+        nom: le nom du héros
+    
+    Returns:
+        heros: le dictionnaire représentant le héros
     """
     
     heros: Heros
@@ -88,16 +94,14 @@ def creerHeros(nom: str) -> Heros:
     return heros
 
 
-def afficherHeros(heros: Heros) -> str:
-    """
-    Affiche les statistiques du héros 
+def afficherHeros(heros: Heros) -> None:
+    """Affiche les statistiques du héros
     
     Args:
-        heros (dict)
-    Returns:
-        stats (str)
-    """
-    stats: str
+        heros: le héros
     
-    stats = f"--- Statistiques du Héros ---\nNom: {heros["nom"]}\nSanté: {heros["pv"]}/{heros["pvMax"]}\nAttaque: {heros["atk"]}\nDéfense: {heros["defs"]}\nArgent: {heros["argent"]}\nExpérience:"
-    return stats
+    Returns:
+        print les statistiques du héros
+    """
+    
+    print(f"--- Statistiques du Héros ---\nNom: {heros["nom"]}\nSanté: {heros["pv"]}/{heros["pvMax"]}\nAttaque: {heros["atk"]}\nDéfense: {heros["defs"]}\nArgent: {heros["argent"]}\nExpérience:")

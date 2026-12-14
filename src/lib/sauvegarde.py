@@ -9,7 +9,7 @@ import os
 import re
 from typing import cast
 
-from lib.types import Partie
+from lib.typesCustom import Partie
 
 
 def sauvegarder(partie: Partie, nomFichier: str) -> None:

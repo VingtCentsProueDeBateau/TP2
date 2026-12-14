@@ -14,11 +14,29 @@ BESTIAIRE: list[dict[str, str | int | bool]] = [
 ]
 
 def monstreParNom(nom: str) -> dict[str, str | int | bool] | None:
+    """Donne le dictionnaire du monstre selon le nom du monstre dans la liste BESTIAIRE
+    
+    Args:
+        nom: nom du monstre
+    
+    Returns:
+        i: dictionnaire du monstre
+    """
+    
     for i in BESTIAIRE:
         return i if i.get("nom") == nom else None
 
 
 def monstreParIndice(indice: int) -> dict[str, str | int | bool] | None:
+    """Donne le dictionnaire du monstre selon son indice dans la liste BESTIAIRE
+    
+    Args:
+        indice: indice du monstre dans la liste BESTIAIRE
+    
+    Returns:
+        i: dictionnaire du monstre
+    """
+    
     indice2: int = 0
     for i in BESTIAIRE:
         if indice2 == indice:
@@ -28,19 +46,48 @@ def monstreParIndice(indice: int) -> dict[str, str | int | bool] | None:
 
 
 def monstreAleatoire() -> dict[str, str | int | bool]:
+    """Donne le dictionnaire d'un monstre aléatoire dans la liste BESTIAIRE
+    
+    Args:
+        None
+    
+    Returns:
+        monstre: dictionnaire du monstre dans la liste BESTIAIRE
+    """
+    
     monstre: int = rd.randint(0, 6) # 7 monstres, exclut les 2 gros boss
     return BESTIAIRE[monstre]
 
 
 def monstreFavorise(monstre: str) -> dict[str, str | int | bool] | None:
+    """Donne le monstre favorisé la moitié du temps, donne un autre monstre aléatoire de la liste BESTIAIRE le reste du temps
+    
+    Args:
+        monstre: le monstre favorisé
+    
+    Returns:
+        monstreSelect: le monstre sélectionné par l'algorithme
+    """
+    
     pileOuFace: int = rd.randint(0, 1)
+    monstreSelect: dict[str, str | int | bool] | None
     if pileOuFace:
-        return monstreParNom(monstre)
+        monstreSelect = monstreParNom(monstre)
     else:
-        return monstreAleatoire()
+        monstreSelect = monstreAleatoire()
+    return monstreSelect
 
 
 def afficherBestiaire() -> None:
+    """Affiche le bestiaire
+    
+    Args:
+        None
+    
+    Returns:
+        print le bestiaire
+    """
+    
     nom: str | int | bool = ""
     pv: str | int | bool = 0
     atk: str | int | bool = 0
