@@ -24,22 +24,17 @@ def niveauUp(xp: int, xpMax: int, heros: Heros) -> int:
         heros: les statistiques du héros incluant le niveau
     
     Returns:
-        xpRest: l'XP restante après le niveau monté
-        niv: le nouveau niveau du héros
+        xp: l'XP restante après le niveau monté
+        niv: les niveaux additionels
     """
     
-    xpRest: int = 0
     niv: int = heros["niv"]
-    niveauUp: bool = False
     
-    if xp >= xpMax:
-        niveauUp = True
-    
-    if niveauUp == True:
-        xpRest = -(xpMax - xp)
+    while xp > xpMax:
+        xp -= xpMax
         niv += 1
-        
-    return xpRest ; niv
+    
+    return xp and niv
 
 
 def ajouterXp(enemi: Enemi, heros: Heros) -> int:

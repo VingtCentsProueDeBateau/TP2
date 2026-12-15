@@ -89,4 +89,30 @@ def affichBataille(heros: Heros, enemi: Enemi) -> None:
     print(f"{heros['nom']} {heros['pv']}/{heros['pvMax']} PV vs {enemi['nom']} {enemi['pv']} PV")
     
     
-def bataille(heros: Heros, enemi: Enemi, inventaire: Inventaire)
+def bataille(heros: Heros, enemi: Enemi, inv: Inventaire) -> bool:
+    bataille: bool = True
+    gagne: bool = False
+    atk: str = "a"
+    
+    while bataille:
+        print(f"Vous rencontrez {enemi['nom']}!")
+        atk = input("ENTRÉE pour attaquer\nF pour fuir\nVotre choix: ").strip()
+        
+        if atk == "":
+            enemi["pv"] -= calcDegat((heros["atk"] + inv["arme"]), enemi["defs"])
+            if enemi["pv"] <= 0:
+                print(f"Vous avez vaincu {enemi['nom']}!")
+                gagne = True
+                bataille = False
+        else:
+            bataille = False
+            print(f"Vous avez fuit {enemi['nom']}!")
+            
+        heros["pv"] -= calcDegat((enemi["atk"]), heros["defs"])
+        if heros["pv"] <= 0:
+            print(f"Vous êtes mort!")
+            bataille = False
+
+    return gagne
+
+
