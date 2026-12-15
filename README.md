@@ -6,7 +6,7 @@
 
 | Nom de l'étudiant ou de l'étudiante | Modules choisis |
 |---|---|
-| Vincent Proulx | Menu et boucle de partie, Héros, Combat, Quêtes, Boutique, PNJ, Bestiaire, Inventaire, Progression, Classes de personnages, Événements aléatoires, AUTRE: Succès |
+| Vincent Proulx | Menu et boucle de partie, Héros, Combat, Quêtes, Boutique, PNJ, Bestiaire, Inventaire, Progression, Classes de personnages, Événements aléatoires |
 
 Indiquez les modules par leur nom dans l'énoncé (ex. Combat, Inventaire). En
 équipe, incluez les modules obligatoires dont chaque membre est responsable

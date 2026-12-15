@@ -32,7 +32,6 @@ Enemi = TypedDict("Enemi", {
     "defs": int,
     "argent": int,
     "xp": int,
-    "boss": bool
 })
 
 Equip = TypedDict("Equip", {
@@ -47,7 +46,5 @@ Inventaire = TypedDict("Inventaire", {
     "torse": int,
     "jambes": int,
     "arme": int,
-    "pain": int,
-    "potionSante": int,
-    "potionPoison": int
+    "potionSante": int
 })
