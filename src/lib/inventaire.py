@@ -44,3 +44,10 @@ def potion(inv: Inventaire, heros: Heros) -> Heros:
     return inv and heros
 
 
+def ouvrirInventaire(partie: Partie, inv: Inventaire, heros: Heros) -> None:
+    affichInv(inv)
+    choix = demanderChoix("Voulez-vous boire une potion?\nO / N: ", ["o", "n"])
+    if choix == "o":
+        potion(inv, heros)
+    else:
+        return None
