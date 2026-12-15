@@ -1,5 +1,7 @@
 import random as rd
-from typesCustom import Enemi, Heros, Inventaire
+from typesCustom import Enemi, Heros, Inventaire, Partie
+from menu import affichErr, affichSucces, demanderChoix
+from inventaire import 
 
 _BOSS: Enemi = {
     "nom": "Dragon", 
