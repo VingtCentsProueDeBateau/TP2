@@ -1,5 +1,4 @@
-import equipement as eq
-from menu import affichErr, affichSucces, demanderChoix
+from menu import demanderChoix #, affichErr, affichSucces, 
 from typesCustom import Heros, Inventaire, Partie, Equip
 
 def creerInv() -> Inventaire:
