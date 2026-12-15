@@ -26,7 +26,7 @@ def enemiParNom(nom: str) -> Enemi | None:
     """
     
     for i in _BESTIAIRE:
-        return i if i.get("nom") == nom else None
+        return copierEnemi(i) if i.get("nom") == nom else None
 
 
 def enemiParIndice(indice: int) -> Enemi | None:
@@ -42,7 +42,7 @@ def enemiParIndice(indice: int) -> Enemi | None:
     indice2: int = 0
     for i in _BESTIAIRE:
         if indice2 == indice:
-            return i
+            return copierEnemi(i)
         else:
             indice2 += 1
 
@@ -58,7 +58,7 @@ def enemiAleatoire() -> Enemi:
     """
     
     enemi: int = rd.randint(0, 6) # 7 enemis, exclut les 2 gros boss
-    return _BESTIAIRE[enemi]
+    return copierEnemi(_BESTIAIRE[enemi])
 
 
 def enemiFavorise(enemi: str) -> Enemi | None:
@@ -72,12 +72,12 @@ def enemiFavorise(enemi: str) -> Enemi | None:
     """
     
     pileOuFace: int = rd.randint(0, 1)
-    enemiSelect: Enemi | None
+    enemiSelect: Enemi
     if pileOuFace:
-        enemiSelect = enemiParNom(enemi)
+        enemiSelect = enemiParNom(enemi) # À RÉGLER
     else:
         enemiSelect = enemiAleatoire()
-    return enemiSelect
+    return copierEnemi(enemiSelect)
 
 
 def afficherBestiaire() -> None:
