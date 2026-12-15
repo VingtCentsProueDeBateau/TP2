@@ -92,27 +92,36 @@ def affichBataille(heros: Heros, enemi: Enemi) -> None:
 def bataille(heros: Heros, enemi: Enemi, inv: Inventaire) -> bool:
     bataille: bool = True
     gagne: bool = False
+    degatPrint: int = 0
     atk: str = "a"
     
     while bataille:
-        print(f"Vous rencontrez {enemi['nom']}!")
+        print(f"{heros['nom']} rencontre {enemi['nom']}!")
         atk = input("ENTRÉE pour attaquer\nF pour fuir\nVotre choix: ").strip()
         
         if atk == "":
-            enemi["pv"] -= calcDegat((heros["atk"] + inv["arme"]), enemi["defs"])
+            degatPrint = calcDegat((heros["atk"] + inv["arme"]), enemi["defs"])
+            enemi["pv"] -= degatPrint
+            print(f"{heros['nom']} attaque {enemi['nom']} pour {degatPrint} dégâts!\nIl reste {enemi['pv']}PV à {enemi['nom']}.")
+            
             if enemi["pv"] <= 0:
-                print(f"Vous avez vaincu {enemi['nom']}!")
+                print(f"{heros['nom']} a vaincu {enemi['nom']}!")
                 gagne = True
                 bataille = False
         else:
             bataille = False
-            print(f"Vous avez fuit {enemi['nom']}!")
+            print(f"{heros['nom']} a fuit {enemi['nom']}!")
             
-        heros["pv"] -= calcDegat((enemi["atk"]), heros["defs"])
+        degatPrint = calcDegat((enemi["atk"]), heros["defs"])
+        heros["pv"] -= degatPrint
+        print(f"{enemi['nom']} attaque {heros['nom']} pour {degatPrint} dégâts!\nIl reste {heros['pv']}PV à {heros['nom']}.")
+        
         if heros["pv"] <= 0:
-            print(f"Vous êtes mort!")
+            print(f"{heros['nom']} est mort!")
             bataille = False
 
     return gagne
 
 
+def lancerCombat(partie: Partie, heros: Heros, inv: Inventaire) -> bool:
+    
