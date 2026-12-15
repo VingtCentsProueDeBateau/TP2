@@ -1,5 +1,5 @@
 import random as rd
-from typesCustom import Enemi, Heros
+from typesCustom import Enemi, Heros, Inventaire
 
 _BOSS: Enemi = {
     "nom": "Dragon", 
@@ -85,3 +85,6 @@ def affichBataille(heros: Heros, enemi: Enemi) -> None:
     """
     
     print(f"{heros['nom']} {heros['pv']}/{heros['pvMax']} PV vs {enemi['nom']} {enemi['pv']} PV")
+    
+    
+def bataille(heros: Heros, enemi: Enemi, inventaire: Inventaire)

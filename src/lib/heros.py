@@ -1,8 +1,6 @@
-import optionsTexte as txt
+import re
 from typesCustom import Heros
-
-HEROS_BASE: Heros = {"nom": "", "pv": 20, "pvMax": 20, "atk": 5, "defs": 0, "argent": 0, "xp": 0, "niv": 0}
-
+from menu import affichErr
 
 def validerNom(nom: str) -> bool: # fonction validée avec validation
     """Valide le nom du héros avec validation, à utiliser avec demanderNom()
@@ -14,45 +12,15 @@ def validerNom(nom: str) -> bool: # fonction validée avec validation
         valide: booléen qui valide avec validité la validité valide du nom du héros
     """
     
-    valide: bool = False
-    msgErreur: str = ""
+    motif: str
+    valide: bool
     
-    if nom.isnumeric():
+    if nom.lower() == "vinraymi": # IMPOSTEUR!
         valide = False
-        msgErreur = "Le nom entré contient des caractères invalides."
-    elif not nom.isascii():
-        valide = False
-        msgErreur = "Le nom entré contient des caractères invalides."
-    elif nom == "":
-        valide = False
-        msgErreur = "Le nom entré ne doit pas être vide."
-    elif not nom[0].isalpha():
-        valide = False
-        msgErreur = "Le nom doit commencer par une lettre."
-    elif len(nom) < 3:
-        valide = False
-        msgErreur = "Le nom entré est trop court."
-    elif len(nom) > 15:
-        valide = False
-        msgErreur = "Le nom entré est trop long."
-    elif nom.isascii():
-        compteur: int = 0
-        for i in range(len(nom)):
-            if nom[i].isnumeric():
-                compteur += 1
-        if compteur > 1:
-            valide = False
-            msgErreur = "Le nom entré contient trop de chiffres"
-        else:
-            valide = True
-    elif nom == "Vinraymi":
-        msgErreur = "VOLEUR."
-    else:
-        valide = True
-        
-    if not valide:
-        print(f"{txt.ROUGE}{msgErreur}{txt.RESET}")
-    
+    else: 
+        nom = nom.strip()
+        motif = r"^[A-Za-z][A-Za-z -]{2,14}$" # Gemini
+        valide = re.match(motif, nom) is not None
     return valide
 
 
@@ -66,14 +34,14 @@ def demanderNom() -> str:
         nom: nom entré du héros
     """
     
-    nom: str = ""
-    if __name__ == "__main__":
-        nom = input("Entrez un nom: ").strip()
-    
-    while not validerNom(nom):
-        if __name__ == "__main__":
-            nom = input("Entrez un nom: ").strip()
-             
+    nom: str
+    nom = input("Entrez le nom du héros: ")
+    while not validerNom(nom): 
+        affichErr(
+            "Nom invalide : 3 à 15 caractères, commence par une lettre, "
+            "uniquement des lettres sans accent, espaces ou traits d'union."
+        )
+        nom = input("Entrez le nom du héros: ")  
     return nom
 
 
@@ -87,10 +55,16 @@ def creerHeros(nom: str) -> Heros:
         heros: le dictionnaire représentant le héros
     """
     
-    heros: Heros
-    heros = HEROS_BASE
-    heros["nom"] = nom
-    
+    heros: Heros = {
+        "nom": nom,
+        "pv": 20,
+        "pvMax": 20,
+        "atk": 5,
+        "defs": 0,
+        "argent": 0,
+        "xp": 0,
+        "niv": 0
+    }
     return heros
 
 
@@ -101,7 +75,7 @@ def afficherHeros(heros: Heros) -> None:
         heros: le héros
     
     Returns:
-        print les statistiques du héros
+        None
     """
     
-    print(f"--- Statistiques du Héros ---\nNom: {heros["nom"]}\nSanté: {heros["pv"]}/{heros["pvMax"]}\nAttaque: {heros["atk"]}\nDéfense: {heros["defs"]}\nArgent: {heros["argent"]}\nExpérience:")
+    print(f"--- Statistiques du Héros ---\nNom: {heros["nom"]}\nSanté: {heros["pv"]}/{heros["pvMax"]}\nAttaque: {heros["atk"]}\nDéfense: {heros["defs"]}\nArgent: {heros["argent"]}\nExpérience: {heros["xp"]}\nNiveau: {heros["niv"]}")
