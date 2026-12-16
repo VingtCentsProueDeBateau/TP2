@@ -1,4 +1,5 @@
-from typesCustom import Heros, Enemi
+from lib.typesCustom import Heros
+from lib.menu import affichSucces
 
 def xpReq(niveauPresent: int) -> int:
     """Détermine l'XP requise pour passer au prochain niveau
@@ -15,38 +16,38 @@ def xpReq(niveauPresent: int) -> int:
     return xpMax
 
 
-def niveauUp(xp: int, xpMax: int, heros: Heros) -> int:
+def niveauUp(heros: Heros) -> None:
     """Monte le niveau du héros et donne l'XP restante
     
     Args:
-        xp: l'expérience du héros
-        xpMax: l'expérience requise pour passer au prochain niveau
         heros: les statistiques du héros incluant le niveau
     
     Returns:
-        xp: l'XP restante après le niveau monté
-        niv: les niveaux additionels
+        None
     """
     
-    niv: int = heros["niv"]
-    
-    while xp > xpMax:
-        xp -= xpMax
-        niv += 1
-    
-    return xp and niv
+    heros["niv"] += 1
+    heros["pvMax"] += 4
+    heros["atk"] += 1
+    heros["defs"] += 1
+    heros["pv"] = heros["pvMax"]
+    affichSucces(f"Niveau supérieur! {heros['nom']} passe au niveau {heros['niv']} (PV max: {heros['pvMax']}, Attaque: {heros['atk']}, Défense: {heros['defs']}).")
 
 
-def ajouterXp(enemi: Enemi, heros: Heros) -> int:
-    """Ajoute l'XP de l'enemi vaincu à l'XP du héros, à utiliser avec niveauUp()
-    
+def gagnerXp(heros: Heros, xp: int) -> int:
+    """Ajoute de l'XP au héros et déclenche les montées de niveau nécessaires.
+
     Args:
-        enemi: l'enemi tué
-        heros: les stats du héros
-    
+        heros: heros
+        xp: xp gagnée
+
     Returns:
-        l'XP du héros
+        nivGagnes: nombre de niveaux gagnés
     """
-    
-    heros["xp"] = heros["xp"] + enemi["xp"]
-    return heros["xp"]
+    nivGagnes: int = 0
+    heros["xp"] += xp
+    while heros["xp"] >= xpReq(heros["niv"]):
+        heros["xp"] -= xpReq(heros["niv"])
+        niveauUp(heros)
+        nivGagnes += 1
+    return nivGagnes

@@ -1,4 +1,4 @@
-from typesCustom import Equip
+from lib.typesCustom import Equip
 
 casquette: Equip
 chandail: Equip

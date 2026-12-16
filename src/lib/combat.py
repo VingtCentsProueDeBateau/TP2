@@ -1,8 +1,7 @@
 import random as rd
-from typesCustom import Enemi, Heros, Inventaire, Partie
-from menu import affichErr, affichSucces, demanderChoix
-from bestiaire import enemiAleatoire
-from inventaire import *
+from lib.typesCustom import Enemi, Heros, Inventaire, Partie
+from lib.menu import affichErr, affichSucces, demanderChoix
+from lib.inventaire import *
 
 _BOSS: Enemi = {
     "nom": "Dragon", 
@@ -90,40 +89,59 @@ def affichBataille(heros: Heros, enemi: Enemi) -> None:
     print(f"{heros['nom']} {heros['pv']}/{heros['pvMax']} PV vs {enemi['nom']} {enemi['pv']} PV")
     
     
-def bataille(heros: Heros, inv: Inventaire) -> bool:
-    enemi: Enemi = enemiAleatoire()
-    bataille: bool = True
+def bataille(heros: Heros, enemi: Enemi, inv: Inventaire) -> bool:
+    fuite: bool = False
+    choix: str = ""
+    atkTot: int = 0
+    degatHeros: int = 0
+    defsTot: int = 0
+    degatEnemi: int = 0
     gagne: bool = False
-    degatPrint: int = 0
-    atk: str = "a"
-    
-    while bataille:
-        print(f"{heros['nom']} rencontre {enemi['nom']}!")
-        atk = input("ENTRÉE pour attaquer\nF pour fuir\nVotre choix: ").strip()
-        
-        if atk == "":
-            degatPrint = calcDegat((heros["atk"] + inv["arme"]), enemi["defs"])
-            enemi["pv"] -= degatPrint
-            print(f"{heros['nom']} attaque {enemi['nom']} pour {degatPrint} dégâts!\nIl reste {enemi['pv']}PV à {enemi['nom']}.")
-            
-            if enemi["pv"] <= 0:
-                print(f"{heros['nom']} a vaincu {enemi['nom']}!")
-                gagne = True
-                bataille = False
-        else:
-            bataille = False
-            print(f"{heros['nom']} a fuit {enemi['nom']}!")
-            
-        degatPrint = calcDegat((enemi["atk"]), heros["defs"])
-        heros["pv"] -= degatPrint
-        print(f"{enemi['nom']} attaque {heros['nom']} pour {degatPrint} dégâts!\nIl reste {heros['pv']}PV à {heros['nom']}.")
-        
-        if heros["pv"] <= 0:
-            print(f"{heros['nom']} est mort!")
-            bataille = False
 
+    while heros["pv"] > 0 and enemi["pv"] > 0 and not fuite:
+        affichBataille(heros, enemi)
+        print("1: Attaquer\n2: Boire une potion\n3: Fuir")
+        choix = demanderChoix("Action: ", ["1", "2", "3"])
+        
+        if choix == "1":
+            atkTot = heros["atk"] + bonusAtk(inv)
+            degatHeros = calcDegat(atkTot, enemi["defs"])
+            enemi["pv"] -= degatHeros
+            
+            if enemi["pv"] < 0:
+                enemi["pv"] = 0
+            affichSucces(f"{heros['nom']} frappe {enemi['nom']}: {degatHeros} dégâts.\nIl reste {enemi['pv']} PV à {enemi['nom']}.")
+            
+        elif choix == "2":
+            if potion(heros, inv):
+                affichSucces(f"{heros['nom']} boit une potion: {heros['pv']}/{heros['pvMax']} PV.")
+            else:
+                affichErr("Aucune potion disponible!")
+                
+        else:
+            fuite = True
+            affichErr(f"{heros['nom']} prend la fuite!")
+
+        if enemi["pv"] > 0 and not fuite:
+            defsTot = heros["defs"] + bonusDefs(inv)
+            degatEnemi = calcDegat(enemi["atk"], defsTot)
+            heros["pv"] -= degatEnemi
+            
+            if heros["pv"] < 0:
+                heros["pv"] = 0
+            affichErr(f"{enemi['nom']} riposte: {degatEnemi} dégâts.\nIl reste {heros['pv']}/{heros['pvMax']} PV à {heros['nom']}.")
+
+    gagne = True if enemi["pv"] <= 0 and not fuite else False
     return gagne
 
 
-def lancerCombat(partie: Partie, heros: Heros, inv: Inventaire) -> bool:
-    
+def lancerCombat(partie: Partie, enemi: Enemi) -> bool:
+    gagne: bool
+    gagne = bataille(partie["heros"], enemi, partie["inventaire"])
+    if gagne:
+        partie["heros"]["argent"] += enemi["argent"]
+        partie["stats"]["enemisVaincus"] += 1
+        if enemi["nom"] == _BOSS["nom"]:
+            partie["stats"]["bossVaincus"] = True
+        affichSucces(f"Victoire contre {enemi['nom']} ! Vous gagnez {enemi['argent']} or.")
+    return gagne

@@ -1,6 +1,6 @@
 import re
-from typesCustom import Heros
-from menu import affichErr
+from lib.typesCustom import Heros
+from lib.menu import affichErr
 
 def validerNom(nom: str) -> bool: # fonction validée avec validation
     """Valide le nom du héros avec validation, à utiliser avec demanderNom()
@@ -68,7 +68,7 @@ def creerHeros(nom: str) -> Heros:
     return heros
 
 
-def afficherHeros(heros: Heros) -> None:
+def affichHeros(heros: Heros) -> None:
     """Affiche les statistiques du héros
     
     Args:

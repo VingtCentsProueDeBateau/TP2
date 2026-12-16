@@ -18,10 +18,23 @@ Heros = TypedDict("Heros", {
     "niv": int
 })
 
+Stats = TypedDict("Stats", {
+    "enemisVaincus": int,
+    "bossVaincus": bool,
+})
+
+Inventaire = TypedDict("Inventaire", {
+    "tete": int,
+    "torse": int,
+    "jambes": int,
+    "arme": int,
+    "potionSante": int
+})
+
 Partie = TypedDict("Partie", {
     "heros": Heros,
-    "stats": dict[str, int | bool],
-    "inventaire": dict[str, int]
+    "stats": Stats,
+    "inventaire": Inventaire
 })
 
 Enemi = TypedDict("Enemi", {
@@ -39,12 +52,4 @@ Equip = TypedDict("Equip", {
     "slot": str,
     "defs": int,
     "atk": int
-})
-
-Inventaire = TypedDict("Inventaire", {
-    "tete": int,
-    "torse": int,
-    "jambes": int,
-    "arme": int,
-    "potionSante": int
 })

@@ -1,4 +1,4 @@
-import optionsTexte as txt
+import lib.optionsTexte as txt
 
 def indiceDans(liste: list[str], val: str) -> int:
     """Fouille séquentielle, détermine si la valeur entrée est dans la liste
